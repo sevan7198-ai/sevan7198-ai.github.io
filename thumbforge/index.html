@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ThumbForge Studio — High-CTR YouTube Thumbnails &amp; A/B Packaging</title>
+  <meta name="description" content="High-CTR custom YouTube thumbnails, Test &amp; Compare A/B variants, and 24-hour creator packaging built to win the click in mobile and desktop feeds.">
+  <link rel="canonical" href="https://sevan7198-ai.github.io/thumbforge/">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="./"><span class="brand-play">&#9654;</span>ThumbForge Studio</a>
+      <nav class="nav-links">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#simulator">Live Feed Test</a>
+        <a href="#pricing">Pricing</a>
+        <a href="../">Free Seller Tools</a>
+      </nav>
+      <a href="#pricing" class="btn btn-red">Order Thumbnail ($25)</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="pill">Built for YouTube Test &amp; Compare A/B Winning CTR</span>
+      <h1>Thumbnails Engineered to <span>Win the Click</span></h1>
+      <p>
+        Your video doesn&rsquo;t get a second chance in the YouTube home feed. We craft ultra-clean, high-contrast,
+        mobile-first thumbnails and A/B test variants with 24-hour turnaround — starting at $25.
+      </p>
+      <div class="hero-actions">
+        <a href="#pricing" class="btn btn-red">View Creator Packages →</a>
+        <a href="#simulator" class="btn btn-ghost">Test in YouTube Feed Simulator</a>
+      </div>
+      <div class="proof-strip">
+        <div class="proof-item"><strong>24 Hours</strong><span>Fast Delivery</span></div>
+        <div class="proof-item"><strong>1280×720</strong><span>Crisp Mobile Legibility</span></div>
+        <div class="proof-item"><strong>A/B Ready</strong><span>Built for Test &amp; Compare</span></div>
+        <div class="proof-item"><strong>2 Revisions</strong><span>Included Every Order</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="portfolio" class="section">
+      <div class="section-head">
+        <div>
+          <h2>High-CTR Thumbnail Showcase</h2>
+          <p>Engineered for instant 0.3-second visual comprehension across top YouTube niches.</p>
+        </div>
+        <div id="niche-filters" class="filters"></div>
+      </div>
+      <div id="portfolio-grid" class="portfolio-grid"></div>
+    </section>
+
+    <section id="simulator" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Live YouTube Home Feed Simulator</h2>
+          <p>Preview how our thumbnail designs pop in real YouTube Dark Mode &amp; Light Mode at feed scale.</p>
+        </div>
+      </div>
+      <div id="sim-box" class="sim-box">
+        <div class="sim-controls">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <strong style="font-size:14px;">Preview Niche:</strong>
+            <select id="sim-select" style="padding:7px 10px;border-radius:8px;background:var(--surface-2);color:#fff;border:1px solid var(--border);font-weight:700;"></select>
+          </div>
+          <button type="button" id="sim-theme-btn" class="btn btn-ghost">Switch to YouTube Light Mode</button>
+        </div>
+        <div id="sim-grid" class="sim-grid"></div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Simple Creator Pricing — Zero Long-Term Lock-In</h2>
+          <p>Order a single A/B variant to prove CTR lift, or lock in a monthly channel retainer.</p>
+        </div>
+      </div>
+      <div id="pricing-grid" class="pricing-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="order-modal" class="order-modal">
+    <h3 id="modal-pkg-title" style="margin:0 0 6px;">Start Your Thumbnail Brief</h3>
+    <p style="margin:0 0 14px;color:var(--muted);font-size:13.5px;">Fill out your video details below to generate a clean production brief you can send directly with your order.</p>
+    <div class="modal-field">
+      <label for="brief-channel">YouTube Channel Name or URL</label>
+      <input id="brief-channel" type="text" placeholder="e.g., @YourChannel">
+    </div>
+    <div class="modal-field">
+      <label for="brief-title">Working Video Title / Hook</label>
+      <input id="brief-title" type="text" placeholder="e.g., I Tried Flipping Abandoned Storage Units for 7 Days">
+    </div>
+    <div class="modal-field">
+      <label for="brief-text">Thumbnail Text (2–4 words max)</label>
+      <input id="brief-text" type="text" placeholder="e.g., $4,200 PROFIT">
+    </div>
+    <div class="modal-field">
+      <label for="brief-notes">Visual Direction / Reference Link</label>
+      <textarea id="brief-notes" rows="2" placeholder="Style notes, emotion, colors, or links to face photos..."></textarea>
+    </div>
+    <div id="brief-output" class="brief-output"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button type="button" id="copy-brief-btn" class="btn btn-red">Copy Production Brief</button>
+      <button type="button" id="close-modal-btn" class="btn btn-ghost">Close</button>
+    </div>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>ThumbForge Studio</strong> · High-CTR YouTube Thumbnail &amp; Creator Packaging</span>
+      <span>24-hour delivery · Built for YouTube Test &amp; Compare</span>
+    </div>
+  </footer>
+</body>
+</html>
