@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026/2027 Whatnot Live Auction Fee & Profit Calculator (8% / 4% Coins) | MarginCraft</title>
+  <meta name="description" content="Free 2026/2027 Whatnot seller fee calculator for live streams: 8% standard commission (4% Coins & Bullion) + 2.9% + $0.30 payment processing on full buyer total.">
+  <link rel="canonical" href="https://sevan7198-ai.github.io/whatnot-fee-calculator/">
+  <meta property="og:title" content="2026/2027 Whatnot Live Auction Fee & Profit Calculator (8% / 4% Coins) | MarginCraft">
+  <meta property="og:description" content="Free 2026/2027 Whatnot seller fee calculator for live streams: 8% standard commission (4% Coins & Bullion) + 2.9% + $0.30 payment processing on full buyer total.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sevan7198-ai.github.io/whatnot-fee-calculator/">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Whatnot Live Stream Fee & Profit Calculator (2026/2027)","url":"https://sevan7198-ai.github.io/whatnot-fee-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is my Whatnot payment processing fee larger than 2.9% of the bid?","acceptedAnswer":{"@type":"Answer","text":"Whatnot charges its 2.9% + $0.30 processing fee on the entire buyer checkout total — including buyer-paid shipping and sales tax — while the 8% (or 4%) commission applies to the item price."}}]}</script>
+  <script type="module" src="../js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../"><span class="brand-mark">M</span>MarginCraft</a>
+      <nav class="nav-links" aria-label="Marketplace calculators">
+        <a class="nav-link" href="../">Compare All 7</a>
+        <a class="nav-link" href="../ebay-fee-calculator/">eBay</a>
+        <a class="nav-link" href="../etsy-fee-calculator/">Etsy</a>
+        <a class="nav-link" href="../poshmark-fee-calculator/">Poshmark</a>
+        <a class="nav-link" href="../mercari-fee-calculator/">Mercari</a>
+        <a class="nav-link" href="../depop-fee-calculator/">Depop</a>
+        <a class="nav-link active" href="../whatnot-fee-calculator/">Whatnot</a>
+        <a class="nav-link" href="../shopify-fee-calculator/">Shopify</a>
+      </nav>
+      <a href="#pro-kit" class="btn btn-pro btn-small">Pro Tax &amp; Excel Kit ($14)</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">Whatnot 2026 / 2027 Fee Schedule</span>
+      <h1>Whatnot Live Stream Fee & Profit Calculator (2026/2027)</h1>
+      <p>Price your Whatnot auction starts with confidence — calculates 8% standard (or 4% Coins & Bullion) commission plus 2.9% + $0.30 processing on full buyer checkout totals.</p>
+    </div>
+  </section>
+
+  <main id="mc-app" class="container main" data-default-platform="whatnot" data-base-path="../">
+    <div id="platform-tabs" class="platform-tabs" role="tablist" aria-label="Select marketplace"></div>
+
+    <div class="calc-grid">
+      <section class="card" aria-label="Item pricing inputs">
+        <div class="card-head">
+          <h2>Item &amp; Cost Details</h2>
+          <button type="button" id="save-to-ledger-btn" class="btn btn-secondary btn-small">+ Save to Profit Log</button>
+        </div>
+        <div id="platform-fee-note" class="fee-note"></div>
+
+        <div class="inputs-grid">
+          <div class="field field-wide">
+            <label for="in-item-name">Item Name (Optional — for Profit Log)</label>
+            <input id="in-item-name" type="text" value="Nike Dunk Low (Used)" maxlength="80">
+          </div>
+          <div class="field">
+            <label for="in-sale-price">Item Sale Price</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="in-sale-price" class="has-prefix" type="number" min="0" step="0.01" value="65.00">
+            </div>
+          </div>
+          <div class="field">
+            <label for="in-buyer-ship">Buyer-Paid Shipping</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="in-buyer-ship" class="has-prefix" type="number" min="0" step="0.01" value="8.50">
+            </div>
+          </div>
+          <div class="field">
+            <label for="in-seller-ship">Your Actual Shipping Cost</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="in-seller-ship" class="has-prefix" type="number" min="0" step="0.01" value="7.85">
+            </div>
+          </div>
+          <div class="field">
+            <label for="in-item-cost">Item Cost (COGS)</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="in-item-cost" class="has-prefix" type="number" min="0" step="0.01" value="18.00">
+            </div>
+          </div>
+          <div class="field">
+            <label for="in-other-cost">Packaging / Supplies</label>
+            <div class="input-wrap">
+              <span class="input-prefix">$</span>
+              <input id="in-other-cost" class="has-prefix" type="number" min="0" step="0.01" value="1.25">
+            </div>
+          </div>
+          <div class="field">
+            <label for="in-tax-pct">Est. Buyer Sales Tax (%)</label>
+            <div class="input-wrap">
+              <input id="in-tax-pct" class="has-suffix" type="number" min="0" max="15" step="0.25" value="7.5">
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="platform-options" class="platform-options"></div>
+
+        <div class="presets-row">
+          <span class="preset-label">Quick examples:</span>
+          <button type="button" id="preset-sneakers" class="btn btn-secondary btn-small">Sneakers $95</button>
+          <button type="button" id="preset-vintage" class="btn btn-secondary btn-small">Vintage $78</button>
+          <button type="button" id="preset-handmade" class="btn btn-secondary btn-small">Handmade $34</button>
+          <button type="button" id="preset-electronics" class="btn btn-secondary btn-small">Console $145</button>
+        </div>
+      </section>
+
+      <section class="card" aria-label="Calculated profit breakdown">
+        <div class="card-head">
+          <h2 id="active-platform-title">Fee Breakdown (2026/2027)</h2>
+          <span id="res-margin-pill" class="rank-badge">0% Margin</span>
+        </div>
+
+        <div id="profit-hero" class="profit-hero">
+          <div>
+            <div class="profit-label">Estimated Net Profit</div>
+            <div id="res-net-profit" class="profit-amount">$0.00</div>
+          </div>
+          <a href="#pro-kit" class="btn btn-pro btn-small">Track Unlimited Sales &amp; Taxes →</a>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">Gross Order</div>
+            <div id="res-gross" class="mini-kpi-val">$0.00</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">Total Fees</div>
+            <div id="res-fees" class="mini-kpi-val fee-color">$0.00</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">Break-Even Price</div>
+            <div id="res-breakeven" class="mini-kpi-val">$0.00</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="mini-kpi-label">Payout After Ship</div>
+            <div id="res-takehome" class="mini-kpi-val ok-color">$0.00</div>
+          </div>
+        </div>
+
+        <div class="split-bar" aria-hidden="true">
+          <div id="seg-profit" class="seg-profit"></div>
+          <div id="seg-fees" class="seg-fees"></div>
+          <div id="seg-cogs" class="seg-cogs"></div>
+          <div id="seg-ship" class="seg-ship"></div>
+        </div>
+        <div class="legend-row">
+          <span><i class="dot" style="background:#16a34a"></i>Net Profit</span>
+          <span><i class="dot" style="background:#ea580c"></i>Marketplace Fees</span>
+          <span><i class="dot" style="background:#0f172a"></i>Item Cost &amp; Supplies</span>
+          <span><i class="dot" style="background:#64748b"></i>Shipping</span>
+        </div>
+
+        <div id="breakdown-list" class="breakdown-list"></div>
+
+        <div class="solver-box">
+          <div class="solver-input-group">
+            <label for="in-target-profit">Target Net Profit ($):</label>
+            <input id="in-target-profit" type="number" min="0" step="1" value="25">
+          </div>
+          <div id="solver-answer" class="solver-answer">List at $0.00</div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card section-block" aria-labelledby="compare-heading">
+      <div class="card-head">
+        <h2 id="compare-heading">Cross-Listing Comparison — All 7 Marketplaces Ranked</h2>
+        <span id="compare-spread-note" class="rank-badge">Live side-by-side profit ranking</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Marketplace</th>
+              <th>Total Fees</th>
+              <th>Net Profit</th>
+              <th>Margin</th>
+              <th>ROI</th>
+              <th>Break-Even</th>
+            </tr>
+          </thead>
+          <tbody id="compare-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="pro-kit" class="pro-banner" aria-labelledby="pro-heading">
+      <div>
+        <span class="pro-eyebrow">2026 / 2027 1099-K Tax Season Bundle</span>
+        <h2 id="pro-heading">Stop Guessing Your Real Profit &amp; Schedule-C Taxes</h2>
+        <p>
+          Get the complete <strong>MarginCraft Pro Reseller &amp; Tax Kit</strong> — pre-built with live formulas for Microsoft Excel and Google Sheets so you know your exact profit, inventory ROI, and 2026 split-rate IRS mileage deductions in seconds.
+        </p>
+        <ul class="pro-list">
+          <li><strong>5-Tab Auto-Formula Workbook (.xlsx):</strong> Executive P&amp;L Dashboard, 200-row Auto-Fee Inventory Ledger, 2026 Split-Rate IRS Mileage Log ($0.725/mi H1 &amp; $0.760/mi H2), and 7-Platform Break-Even Matrix.</li>
+          <li><strong>Printable Seller Kit (PDF):</strong> Branded Customer Packing Slips, Sourcing Mileage Log Sheet, and 2026/2027 1099-K Schedule-C Tax Prep Checklist.</li>
+          <li><strong>Quick-Start Setup Guide (PDF):</strong> Works offline in Microsoft Excel or free Google Sheets — zero monthly subscriptions ever.</li>
+        </ul>
+      </div>
+      <div class="pro-price-card">
+        <img class="pro-cover-img" src="../assets/pro-kit-cover.png" alt="MarginCraft Pro Reseller & Tax Kit preview">
+        <div class="price-line">
+          <span class="price-now">$14</span>
+          <span class="price-was">$29</span>
+        </div>
+        <div class="price-sub">One-time purchase · Instant digital download · Lifetime updates</div>
+        <a href="#pro-kit" data-pro-cta class="btn btn-gold">Get Instant Access — $14 →</a>
+      </div>
+    </section>
+
+    <section class="card section-block" aria-labelledby="ledger-heading">
+      <div class="card-head">
+        <div>
+          <h2 id="ledger-heading">Saved Browser Profit Log (Free Preview)</h2>
+          <div id="ledger-summary" style="font-size:13px;color:var(--muted);margin-top:2px;"></div>
+        </div>
+        <div class="ledger-actions">
+          <button type="button" id="export-csv-btn" class="btn btn-secondary btn-small">Export CSV</button>
+          <button type="button" id="clear-ledger-btn" class="btn btn-secondary btn-small">Clear Log</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Item</th>
+              <th>Platform</th>
+              <th>Sale Price</th>
+              <th>Fees</th>
+              <th>Net Profit</th>
+              <th>ROI</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card section-block" aria-labelledby="tools-heading">
+      <div class="card-head">
+        <h2 id="tools-heading">Recommended Seller Tools (Keep More Margin)</h2>
+      </div>
+      <div id="recommended-tools" class="tools-grid"></div>
+    </section>
+
+    <section class="card section-block" aria-labelledby="faq-heading">
+      <div class="card-head">
+        <h2 id="faq-heading">Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open><summary>Why is my Whatnot payment processing fee larger than 2.9% of the bid?</summary><p>Whatnot charges its 2.9% + $0.30 processing fee on the entire buyer checkout total — including buyer-paid shipping and sales tax — while the 8% (or 4%) commission applies to the item price.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="pro-modal" class="pro-modal">
+    <h3>MarginCraft Pro Reseller &amp; 2026/2027 Tax Kit ($14)</h3>
+    <p id="pro-modal-msg" style="color:var(--muted);font-size:14px;"></p>
+    <ul style="font-size:14px;padding-left:18px;margin:12px 0 16px;">
+      <li>5-Tab Excel &amp; Google Sheets Auto-Fee P&amp;L Workbook (<code>.xlsx</code>)</li>
+      <li>2026 Split-Rate IRS Mileage Log ($0.725 H1 / $0.760 H2)</li>
+      <li>Printable Packing Slips &amp; 1099-K Tax Checklist (<code>.pdf</code>)</li>
+      <li>Quick-Start Guide (<code>.pdf</code>)</li>
+    </ul>
+    <p style="font-size:13px;background:#fef3c7;color:#92400e;padding:10px 12px;border-radius:8px;margin-bottom:16px;">
+      <strong>Store Owner Setup:</strong> Paste your free Payhip or Gumroad checkout link into <code>js/monetization-config.js</code> (<code>proKit.checkoutUrl</code>) to turn every button on this site into instant 24/7 checkout.
+    </p>
+    <button type="button" id="pro-modal-close" class="btn btn-primary">Close Preview</button>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>MarginCraft</strong> · Free 24/7 Multi-Marketplace Reseller Fee &amp; Profit Hub (2026/2027 Rates)</span>
+      <span>Calculations are estimates for planning; verify category exceptions &amp; tax rules with a CPA.</span>
+    </div>
+  </footer>
+</body>
+</html>

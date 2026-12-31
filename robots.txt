@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sevan7198-ai.github.io/sitemap.xml
